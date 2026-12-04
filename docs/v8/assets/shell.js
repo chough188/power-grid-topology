@@ -30,6 +30,7 @@
     }
     loadCSS("theme-v9.css");
     loadCSS("comp-v9.css");
+    loadCSS("mobile.css");
     html.setAttribute("data-v9", "loaded");
   })();
 
