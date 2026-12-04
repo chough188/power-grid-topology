@@ -11,8 +11,35 @@
 
 /* ---------- 平板及以下 (≤768px): 多列堆叠为单列 ---------- */
 @media (max-width: 768px) {
+  /* 安全网: 杜绝任何元素把页面撑出横向滚动条 */
   html, body { overflow-x: hidden; }
-  #page-content { max-width: 100%; }
+
+  /* === 根治横向溢出: flex/grid 子项默认 min-width:auto 会被内容撑宽 ===
+     图表/条形图的固有宽度会把容器顶到 514px+, 溢出 375px 视口后被裁掉.
+     让所有容器与栅格子项都能收缩到视口宽度 (仅窄屏生效, 不影响桌面). */
+  #page-content { width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
+  #page-content .page-section,
+  #page-content .card,
+  #page-content .coverage-grid,
+  #page-content .kpi-grid,
+  #page-content .cat-bar-row,
+  #page-content .m-row,
+  #page-content #compliance-row,
+  #page-content .chart-responsive {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* 栅格/弹性直接子项也允许收缩, 不被内容最小宽度顶出 */
+  #page-content .page-section > *,
+  #page-content .m-row > *,
+  #page-content #compliance-row > *,
+  #page-content .coverage-grid > *,
+  #page-content .kpi-grid > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
 
   .hero-v9 { padding: 16px 14px !important; }
   .hero-title { font-size: 20px !important; line-height: 1.3 !important; letter-spacing: 0 !important; }
