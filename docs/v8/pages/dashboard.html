@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="../assets/comp.css">
   <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="../assets/dashboard-mobile.css">
   <script src="../assets/config.js"></script>
   <script src="../assets/api.js"></script>
   <script src="../assets/shell.js"></script>
@@ -68,7 +69,7 @@
       <div class="card kpi-grid" style="grid-template-columns:1fr 1fr;gap:10px;padding:14px" id="multi-kpi" style="display:none"></div>
     </div>
 
-    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:14px" class="page-section">
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:14px" class="page-section m-row">
       <div class="card" style="padding:14px">
         <div class="section-title">问题分布（按二级分类）</div>
         <div id="cat-bars" aria-live="polite"><div class="skeleton sk-line" style="width:60%"></div></div>
@@ -81,7 +82,7 @@
 
     <div class="card page-section" style="padding:14px">
       <div class="section-title">四维质量评分雷达（修正前 vs 修正后）</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="m-row" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
         <div id="radar-before" class="chart-responsive" style="height:240px"></div>
         <div id="radar-after" class="chart-responsive" style="height:240px"></div>
       </div>

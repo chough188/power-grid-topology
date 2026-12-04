@@ -385,6 +385,18 @@
       .login-aside { display: none; }
       .login-main { flex: 1 1 100%; padding: 24px; }
     }
+    /* 手机精修 (≤480px): 卡片/输入框/触控目标适配, 防 iOS 输入聚焦缩放 */
+    @media (max-width: 480px) {
+      .login-main { padding: 16px; }
+      .login-card { padding: 24px 18px; max-width: 100%; box-sizing: border-box; }
+      .login-title { font-size: 18px; }
+      .login-sub { font-size: 12px; margin-bottom: 18px; }
+      .login-input { padding: 12px 14px; font-size: 16px; }
+      .login-btn, .login-quick, .lab-entry { min-height: 46px; font-size: 14px; }
+      .login-hint { font-size: 10px; line-height: 1.5; }
+      .login-foot { font-size: 10px; }
+      body { animation: none; background-size: 100% 100%; }
+    }
   </style>
 </head>
 <body>

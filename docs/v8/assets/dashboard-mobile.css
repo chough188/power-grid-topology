@@ -1,0 +1,65 @@
+/* ============================================================
+ * dashboard-mobile.css — 仪表盘移动端适配 (方案 A: 追加响应式)
+ * 仅在窄屏 (≤768px / ≤480px) 生效, 电脑端 (≥769px) 像素级不变.
+ * 说明:
+ *   - dashboard.html 中 3 处栅格写死在内联 style 里 (优先级最高),
+ *     必须用 !important 才能在窄屏覆盖为单列.
+ *   - 本文件只在 dashboard.html 末尾引入, 不影响其它页面.
+ *   - 图表 (ECharts) 的旋转屏重绘由 shell.js 全局 resize 分发处理,
+ *     这里只管布局.
+ * ============================================================ */
+
+/* ---------- 平板及以下 (≤768px): 多列堆叠为单列 ---------- */
+@media (max-width: 768px) {
+  html, body { overflow-x: hidden; }
+  #page-content { max-width: 100%; }
+
+  .hero-v9 { padding: 16px 14px !important; }
+  .hero-title { font-size: 20px !important; line-height: 1.3 !important; letter-spacing: 0 !important; }
+  .hero-sub { font-size: 12px !important; }
+  .hero-eyebrow { font-size: 10px !important; }
+  .hero-badge { font-size: 11px !important; padding: 4px 10px !important; }
+
+  #compliance-row,
+  .m-row {
+    grid-template-columns: 1fr !important;
+  }
+  #compliance-row > .card { width: 100%; box-sizing: border-box; }
+
+  .card.page-section,
+  .page-section > .card { padding: 12px !important; }
+
+  .cat-bar-row { grid-template-columns: 92px 1fr 30px !important; gap: 6px !important; }
+  .cat-bar-row > div { font-size: 11px !important; }
+  .cat-bar-num { font-size: 12px !important; text-align: right; }
+
+  [data-v9] .cov-num { font-size: 24px !important; }
+  [data-v9] .cov-label { font-size: 11px !important; min-height: auto !important; line-height: 1.4; }
+
+  .section-title { font-size: 14px !important; }
+  .chart-responsive { height: 240px !important; min-height: 220px !important; }
+
+  #page-content svg,
+  #page-content img { max-width: 100%; height: auto; }
+
+  .task-card { min-height: auto !important; }
+}
+
+/* ---------- 手机 (≤480px): 进一步紧凑 ---------- */
+@media (max-width: 480px) {
+  .hero-title { font-size: 18px !important; }
+  .hero-sub { font-size: 11px !important; }
+
+  .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+
+  [data-v9] .coverage-grid { grid-template-columns: 1fr !important; }
+
+  #compliance-row .kpi-grid { padding: 10px !important; gap: 8px !important; }
+  .chip-val { font-size: 18px !important; }
+  .chip-label { font-size: 10px !important; }
+
+  .section-title { font-size: 13px !important; }
+  .chart-responsive { height: 220px !important; min-height: 200px !important; }
+
+  .cat-bar-row { grid-template-columns: 84px 1fr 28px !important; }
+}
