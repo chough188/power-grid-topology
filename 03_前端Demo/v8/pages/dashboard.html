@@ -63,7 +63,7 @@
           <option value="case33bw">case33bw</option>
           <option value="case14">case14</option>
           <option value="case57">case57</option>
-          <option value="SUB004">SUB004 (比赛数据)</option>
+          <option value="SUB004" selected>SUB004 (比赛数据)</option>
         </select>
       </div>
       <div class="card kpi-grid" style="grid-template-columns:1fr 1fr;gap:10px;padding:14px" id="multi-kpi" style="display:none"></div>
@@ -202,7 +202,7 @@
 
     // Multi-network support
     var networks = [];
-    var currentNetwork = "case33bw";
+    var currentNetwork = "SUB004";
     $("#sel-network").addEventListener("change", function () {
       currentNetwork = this.value;
       loadDashboard(currentNetwork);
